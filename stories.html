@@ -76,7 +76,7 @@
         <li data-habits="steps"><a href="#security"><b>100%</b><span>Locking down customer data without locking out other services</span></a></li>
         <li data-habits="wrong"><a href="#my-bug"><b>1,738</b><span>When the bug was mine</span></a></li>
         <li data-habits="wrong,steps"><a href="#design"><b>7 / 7</b><span>Being wrong in a design disagreement</span></a></li>
-        <li data-habits="steps,wrong"><a href="#slack"><b>4 codebases</b><span>Building Slack digests without giving the platform a Slack token</span></a></li>
+        <li data-habits="steps,wrong"><a href="#slack"><b>4 teams</b><span>Building a Slack feature with several teams</span></a></li>
         <li data-habits="root,wrong"><a href="#agents"><b>20 → 5 lines</b><span>Feedback that changed how I build for AI agents</span></a></li>
       </ol>
     </nav>
@@ -181,13 +181,12 @@
 
       <article class="story" id="slack" data-habits="steps,wrong">
         <div class="tags"><span class="tag">Full stack</span><span class="tag">Cross-team</span></div>
-        <h2>Building Slack digests without giving the platform a Slack token</h2>
-        <div class="story-metric"><b>4 codebases</b><span>one Slack feature shipped end to end, with no Slack token in the platform</span></div>
-        <p>Teams wanted our automated checks to post to Slack, with one summary of what needs attention instead of a separate message for every item. I took the feature from the API to the form people fill in. It was the first project where I worked with several teams at once, the platform team, the service that owns outside calls, the workflow builder team and the data pipeline team, and my job was to understand what each one needed and make the pieces fit together.</p>
-        <p>My first design had our platform call Slack directly, which meant storing a Slack bot token in the platform. In review, a teammate pointed out that another service already owns every outside call like this one, so the platform shouldn’t hold a token at all. They were right. I took out my Slack client and the stored token, and sent every post, reminder and user lookup through that service. Now the platform never talks to slack.com.</p>
-        <p>I built the pieces in order, so each one could be checked on its own. The platform got a new Slack action that posts one summary per brand per run, with Critical and Warning groups, the top items and a “+N more” line, and mentions for the people who own the problem. If someone has no Slack account, their email shows as plain text instead of failing. Then came the service that calls Slack, the form in the workflow builder, and two small changes in the data pipelines that feed the summary.</p>
-        <p>Two details took the most care. A post that is retried must not send twice, so the message id is saved before the row is marked complete, and a retry continues from it. And anything that comes from brand data is escaped before it goes into a message, so it can’t add mentions or links.</p>
-        <p>I added reminders in the same thread until the problem is fixed, and a shadow mode that logs the message and sends nothing. After it shipped I kept fixing what real data showed me: rows with no organization, a reminder sweep that stopped early, and numeric filters people asked for.</p>
+        <h2>Building a Slack feature with several teams</h2>
+        <div class="story-metric"><b>4 teams</b><span>my first project where I worked with several teams at once</span></div>
+        <p>Teams wanted automated alerts to show up in Slack as one summary instead of a separate message for every item. It was the first project where I worked with several teams at once, and my job was to understand what each one needed and make the pieces fit together.</p>
+        <p>I started by asking each team what they needed before I designed anything. My first design took a shortcut that was easy for me but put work in the wrong place. In review, a teammate showed me a cleaner split of responsibilities. They were right, so I changed my design instead of defending it.</p>
+        <p>I built the pieces in order, so each one could be checked on its own, and I kept the other teams updated as their parts came together. Two details took the most care: a retried message must never be sent twice, and anything that comes from customer data is cleaned before it goes into a message.</p>
+        <p>After it shipped, I kept fixing the problems that real use showed me.</p>
         <p class="lesson">Now when I build something that crosses teams, I ask each team what they need before I design anything, and I’m glad when their review changes my answer.</p>
         <p class="back"><a href="#top">Back to all stories ↑</a></p>
       </article>
