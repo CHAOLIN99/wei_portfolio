@@ -36,7 +36,7 @@
       <div class="hero-text">
         <p class="eyebrow">Full Stack Engineer · M.S. Computational Science at BYU, April 2027</p>
         <h1>Hi, I'm Wei.</h1>
-        <p class="lead">I like finding the real cause of a problem, then fixing it carefully so the people who depend on the system aren't hurt. In 2026 I merged <strong>215 pull requests across 6 codebases</strong> at Pattern, working on a TypeScript and PostgreSQL API, a React and Next.js workflow builder, and tools our LLM agents call over MCP.</p>
+        <p class="lead">I like finding the real cause of a problem, then fixing it carefully so the people who depend on the system aren't hurt. In 2026 I merged <strong>239 pull requests across 8 codebases</strong> at Pattern, working on a TypeScript and PostgreSQL API, a React and Next.js workflow builder, and tools our LLM agents call over MCP.</p>
         <p class="meta">Based in Provo, UT · Open to relocation · Looking for full-time new grad roles starting mid-2027</p>
         <div class="cta">
           <a class="btn primary" href="mailto:weicheng9722@gmail.com">Email me</a>
@@ -63,7 +63,9 @@
           <span class="when">May – Dec 2026 · Lehi, UT</span>
         </div>
         <ul>
-          <li>Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 215 merged PRs across 6 codebases in 6 months.</li>
+          <li>Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 239 merged PRs across 8 codebases in 7 months.</li>
+          <li>Built a native Slack digest action end to end across four codebases (+2,511 lines in the main change). A review moved me off a direct Slack client to delivery through the task service, so the platform holds no Slack token. Includes one summary per brand per run, manager mentions, and reminders until the problem is fixed.</li>
+          <li>Gave AI agents sensor analysis that runs as the signed-in user, restored privilege checks on agent routes, and limited live action tests to human-approved runs. Fixed my own 1,000-row cap bug by paging in Postgres.</li>
           <li>Traced 35,259 failed actions to one root cause by first shipping a PR that only recorded each SQL error code and constraint, then fixed the unique key behind them. The failure went to 0 and stayed there across 120,000+ actions.</li>
           <li>Cut a production PostgreSQL table 83% (47 GB → 8.2 GB) by mapping every read and write (93% of rows were never read), hash-partitioning into 16 partitions, and doing a live cutover behind a schema-drift guard.</li>
           <li>Rolled out multi-tenant org-scope enforcement one route family at a time, fixed a staging break on 5 service-to-service routes the same day, and removed the kill switch only after prod errors stayed flat.</li>
