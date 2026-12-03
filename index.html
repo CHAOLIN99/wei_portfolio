@@ -64,7 +64,7 @@
         </div>
         <ul>
           <li>Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 239 merged PRs across 8 codebases in 7 months.</li>
-          <li>Built a native Slack digest action end to end across four codebases (+2,511 lines in the main change). A review moved me off a direct Slack client to delivery through the task service, so the platform holds no Slack token. Includes one summary per brand per run, manager mentions, and reminders until the problem is fixed.</li>
+          <li>Built a native Slack digest action end to end across four codebases, my first project working across several teams to meet each one’s needs (+2,511 lines in the main change). A review moved me off a direct Slack client to delivery through the task service, so the platform holds no Slack token. Includes one summary per brand per run, manager mentions, and reminders until the problem is fixed.</li>
           <li>Gave AI agents sensor analysis that runs as the signed-in user, restored privilege checks on agent routes, and limited live action tests to human-approved runs. Fixed my own 1,000-row cap bug by paging in Postgres.</li>
           <li>Traced 35,259 failed actions to one root cause by first shipping a PR that only recorded each SQL error code and constraint, then fixed the unique key behind them. The failure went to 0 and stayed there across 120,000+ actions.</li>
           <li>Cut a production PostgreSQL table 83% (47 GB → 8.2 GB) by mapping every read and write (93% of rows were never read), hash-partitioning into 16 partitions, and doing a live cutover behind a schema-drift guard.</li>
@@ -146,6 +146,11 @@
     <section id="projects" class="wrap section">
       <h2>Projects</h2>
       <div class="cards">
+        <a class="card" href="stories.html#slack">
+          <h3>Slack Digest Action</h3>
+          <p>A native Slack action for automated checks at Pattern: one summary per brand per run, mentions for owners, and reminders until fixed. My first project working with several teams, built across four codebases with no Slack token in the platform.</p>
+          <p class="tags">TypeScript · React · Python · PostgreSQL · Slack API</p>
+        </a>
         <a class="card" href="https://github.com/CHAOLIN99/stock-test-2" target="_blank" rel="noopener">
           <h3>Stock Prediction Dashboard</h3>
           <p>Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.</p>
