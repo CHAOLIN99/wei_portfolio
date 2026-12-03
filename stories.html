@@ -76,6 +76,7 @@
         <li data-habits="steps"><a href="#security"><b>100%</b><span>Locking down customer data without locking out other services</span></a></li>
         <li data-habits="wrong"><a href="#my-bug"><b>1,738</b><span>When the bug was mine</span></a></li>
         <li data-habits="wrong,steps"><a href="#design"><b>7 / 7</b><span>Being wrong in a design disagreement</span></a></li>
+        <li data-habits="steps,wrong"><a href="#slack"><b>4 codebases</b><span>Building Slack digests without giving the platform a Slack token</span></a></li>
         <li data-habits="root,wrong"><a href="#agents"><b>20 → 5 lines</b><span>Feedback that changed how I build for AI agents</span></a></li>
       </ol>
     </nav>
@@ -114,7 +115,7 @@
         <div class="story-metric"><b>54</b><span>releases found that had skipped the test gate; 3 broken routes caught</span></div>
         <p>We had an API test suite that was supposed to stop bad releases before they reached production. It always showed green. Nobody asked me to look at it, but one thing didn’t make sense to me.</p>
         <p>A real run of that suite takes about 85 seconds, and the passing runs were taking 2 to 5 seconds. A run that short couldn’t really be calling our API, so I opened the workflow and traced it. A condition in a reusable CI workflow was making the suite skip, and a skipped job still shows as a pass. It had happened 54 times, so every release in that time went out without the test gate we all thought we had.</p>
-        <p>I fixed the call path, but the suite still stayed off, because there was also a switch that nobody had turned back on. My change to remove that switch is still in review.</p>
+        <p>I fixed the call path, but the suite still stayed off, because there was also a switch that nobody had turned back on. I then removed that switch in a second change, and the suite now runs on every deploy.</p>
         <p>A few weeks before that, I had already added a separate check. After every successful production deploy, our authorization test matrix runs against production itself. One morning in October it went red. Three production routes were returning 500 errors, and these were pages people use every day.</p>
         <p>I traced it to a database migration that got skipped. Our pipeline picked which migrations to run by comparing against the previous commit. A few runs before had been cancelled, so the commit that added the migration was never deployed, and the new code was asking for a column that didn’t exist yet. The missing migration was applied the same day and the routes came back. The next day I changed the pipeline to compare against the last successful run instead, so a cancelled run can’t skip a migration again.</p>
         <p class="lesson">Since then, when a check is always green, I take the time to make sure it’s really running.</p>
@@ -175,6 +176,19 @@
         <p>Then I tried a middle option. We would keep the direct post, but write an audit record to the task service first, the same way another action already did it. I built it so we could talk about real code, and I asked our lead to make the call. My teammate still thought Slack should be a provider inside the task service.</p>
         <p>He was right about where the team was going, and the extra work wasn’t much. So I went with his design fully. I added a Slack provider to the task service, which was a codebase I had never worked in, and changed our action to go through it. The review came back with seven comments, and I fixed all seven. It’s still in review.</p>
         <p class="lesson">I learned to check my own facts as carefully as I check other people’s. And building the option in real code made the conversation much easier.</p>
+        <p class="back"><a href="#top">Back to all stories ↑</a></p>
+      </article>
+
+      <article class="story" id="slack" data-habits="steps,wrong">
+        <div class="tags"><span class="tag">Full stack</span><span class="tag">Cross-team</span></div>
+        <h2>Building Slack digests without giving the platform a Slack token</h2>
+        <div class="story-metric"><b>4 codebases</b><span>one Slack feature shipped end to end, with no Slack token in the platform</span></div>
+        <p>Teams wanted our automated checks to post to Slack, with one summary of what needs attention instead of a separate message for every item. I took the feature from the API to the form people fill in.</p>
+        <p>My first design had our platform call Slack directly, which meant storing a Slack bot token in the platform. In review, a teammate pointed out that another service already owns every outside call like this one, so the platform shouldn’t hold a token at all. They were right. I took out my Slack client and the stored token, and sent every post, reminder and user lookup through that service. Now the platform never talks to slack.com.</p>
+        <p>I built the pieces in order, so each one could be checked on its own. The platform got a new Slack action that posts one summary per brand per run, with Critical and Warning groups, the top items and a “+N more” line, and mentions for the people who own the problem. If someone has no Slack account, their email shows as plain text instead of failing. Then came the service that calls Slack, the form in the workflow builder, and two small changes in the data pipelines that feed the summary.</p>
+        <p>Two details took the most care. A post that is retried must not send twice, so the message id is saved before the row is marked complete, and a retry continues from it. And anything that comes from brand data is escaped before it goes into a message, so it can’t add mentions or links.</p>
+        <p>I added reminders in the same thread until the problem is fixed, and a shadow mode that logs the message and sends nothing. After it shipped I kept fixing what real data showed me: rows with no organization, a reminder sweep that stopped early, and numeric filters people asked for.</p>
+        <p class="lesson">Now when I add something that talks to an outside service, I first ask who should own that connection, and I’m glad when review changes my answer.</p>
         <p class="back"><a href="#top">Back to all stories ↑</a></p>
       </article>
 
