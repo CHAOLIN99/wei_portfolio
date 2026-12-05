@@ -399,3 +399,55 @@ export function useStoryHash() {
   }, [])
   return [open, go]
 }
+
+/* ---------- ocean pieces ---------- */
+
+const wavePath = (y, amp, length, width = 2400) => {
+  let d = `M0 ${y}`
+  let up = true
+  for (let x = 0; x < width; x += length) {
+    d += ` Q${x + length / 2} ${up ? y - amp : y + amp} ${x + length} ${y}`
+    up = !up
+  }
+  return `${d} V140 H0 Z`
+}
+
+/** Three layers of swell drifting at different speeds. Purely decorative. */
+export function Swell({ className = '', children }) {
+  return (
+    <div className={`swell ${className}`} aria-hidden={children ? undefined : 'true'}>
+      <svg viewBox="0 0 2400 140" preserveAspectRatio="none" aria-hidden="true">
+        <path className="swell-a" d={wavePath(58, 14, 150)} />
+        <path className="swell-b" d={wavePath(82, 11, 120)} />
+        <path className="swell-c" d={wavePath(104, 8, 100)} />
+      </svg>
+      {children && <div className="swell-text">{children}</div>}
+    </div>
+  )
+}
+
+/** The contribution ocean drawn by the GitHub profile's workflow, refreshed every 12 hours. */
+export function TideChart() {
+  const base = 'https://raw.githubusercontent.com/CHAOLIN99/CHAOLIN99/output/'
+  return (
+    <a className="tide" href="https://github.com/CHAOLIN99" target="_blank" rel="noopener">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcSet={`${base}ocean-dark.svg`} />
+        <img src={`${base}ocean-light.svg`} loading="lazy" width="830" height="260"
+          alt="My GitHub contributions for the last year, drawn as an ocean swell with a surfer riding the crest" />
+      </picture>
+    </a>
+  )
+}
+
+export function Footer({ text = '© 2026 Wei Cheng Chao' }) {
+  return (
+    <footer className="site-footer">
+      <Swell />
+      <div className="footer-band">
+        <p className="mahalo">Mahalo for stopping by</p>
+        <p className="copy">{text}</p>
+      </div>
+    </footer>
+  )
+}

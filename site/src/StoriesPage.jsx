@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import wave from './wave.jpg'
 import { stories, storiesIntro, howIWork, storiesClosing, links } from './data.js'
 import {
-  ScrollProgress, Nav, HabitPicker, habitCounts, ReadMeter, StoryBody, useReadStories, readingMinutes,
+  ScrollProgress, Nav, HabitPicker, habitCounts, ReadMeter, StoryBody, useReadStories, readingMinutes, Footer,
 } from './components.jsx'
 
 /** One story on the long page. It counts as read once its end scrolls into view. */
@@ -54,7 +54,8 @@ export default function StoriesPage() {
         </section>
 
         <section className="wrap section-tight" aria-labelledby="habits-h">
-          <h2 id="habits-h" className="kicker">The habits that keep showing up</h2>
+          <p className="kicker">The habits that keep showing up</p>
+          <h2 id="habits-h">Reading the water</h2>
           <p className="section-lead">Pick a habit to see the stories where it mattered.</p>
           <HabitPicker value={habit} onChange={setHabit} counts={habitCounts} />
           <ReadMeter read={read} />
@@ -88,7 +89,7 @@ export default function StoriesPage() {
           </div>
         </section>
       </main>
-      <footer className="wrap footer">Thank you for reading. © 2026 Wei Cheng Chao</footer>
+      <Footer text="Thank you for reading. © 2026 Wei Cheng Chao" />
     </>
   )
 }

@@ -249,7 +249,26 @@ h3 { font-size: 1.2rem; }
 }
 .contact p { max-width: 660px; margin: 0 auto 10px; }
 .contact .cta { justify-content: center; }
-.footer { color: var(--muted); font-size: .88rem; padding: 32px 24px 48px; text-align: center; }
+/* ocean */
+.islands {
+  display: inline-block; margin: 4px 0 12px; padding: 6px 12px; border-radius: 10px;
+  background: var(--good-soft); color: var(--accent); font-size: .95rem;
+}
+.swell { position: relative; height: 120px; overflow: hidden; }
+.swell svg { position: absolute; inset: 0; width: 200%; height: 100%; }
+.swell path { animation: swell-drift linear infinite; }
+.swell-a { fill: var(--sky); opacity: .55; animation-duration: 44s !important; }
+.swell-b { fill: var(--steel); opacity: .75; animation-duration: 30s !important; }
+.swell-c { fill: var(--deep); animation-duration: 20s !important; }
+@keyframes swell-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-swell { height: 70px; margin-top: 28px; opacity: .9; }
+.site-footer { margin-top: 64px; }
+.site-footer .swell { height: 110px; margin-bottom: -1px; }
+.footer-band { background: var(--deep); text-align: center; padding: 6px 24px 34px; }
+.mahalo { margin: 0; font: 600 1.25rem/1.2 var(--serif); color: var(--cream); }
+.copy { margin: 4px 0 0; font-size: .82rem; color: var(--sky); }
+.tide { display: block; border-radius: var(--radius); overflow-x: auto; }
+.tide img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 
 .wave-banner {
   position: relative; overflow: hidden; border-radius: 20px; min-height: 340px;
@@ -331,7 +350,7 @@ h3 { font-size: 1.2rem; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after, .swell path { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
 

@@ -6,7 +6,7 @@ import {
 } from './data.js'
 import {
   ScrollProgress, Nav, Reveal, MetricTile, HabitPicker, habitCounts, StoryCard, ReadMeter,
-  StoryReader, useReadStories, useStoryHash, useActiveSection, habitById, storyById,
+  StoryReader, useReadStories, useStoryHash, useActiveSection, habitById, storyById, Swell, TideChart, Footer,
 } from './components.jsx'
 
 const SECTIONS = ['work', 'stories', 'projects', 'research', 'contact']
@@ -41,6 +41,7 @@ export default function HomePage() {
             <p className="eyebrow">{hero.eyebrow}</p>
             <h1>{hero.title}</h1>
             <p className="lead">{hero.lead}</p>
+            <p className="islands">{hero.islands}</p>
             <p className="meta">{hero.meta}</p>
             <div className="cta">
               <button type="button" className="btn primary" onClick={() => setOpen(firstUnread)}>
@@ -55,6 +56,8 @@ export default function HomePage() {
             alt="Portrait of Wei Cheng Chao smiling, in a white shirt and red tie" />
         </section>
 
+        <Swell className="hero-swell" />
+
         <Reveal as="section" className="wrap section-tight" aria-labelledby="quick-h">
           <h2 id="quick-h" className="kicker">The 30-second version</h2>
           <div className="quick">
@@ -68,7 +71,7 @@ export default function HomePage() {
         </Reveal>
 
         <Reveal as="section" className="wrap section-tight" aria-labelledby="results-h">
-          <h2 id="results-h" className="kicker">Results, and the story behind each one</h2>
+          <h2 id="results-h" className="kicker">Waves I’ve ridden: results, and the story behind each one</h2>
           <div className="metrics">
             {metrics.map((m) => (
               <MetricTile key={m.story} m={m} onOpen={setOpen} />
@@ -128,7 +131,8 @@ export default function HomePage() {
         </Reveal>
 
         <Reveal as="section" className="wrap section-tight" aria-labelledby="habits-h">
-          <h2 id="habits-h">The habits that keep showing up</h2>
+          <p className="kicker">The habits that keep showing up</p>
+          <h2 id="habits-h">Reading the water</h2>
           <p className="section-lead">
             Each story shows what I checked, why I chose each step, and the times I got it wrong. Pick a habit to
             see the stories where it mattered.
@@ -201,6 +205,16 @@ export default function HomePage() {
           </div>
         </Reveal>
 
+        <Reveal as="section" className="wrap section" aria-labelledby="tide-h">
+          <p className="kicker">Activity</p>
+          <h2 id="tide-h">Tide chart</h2>
+          <p className="section-lead">
+            My GitHub contributions for the last year, drawn as an ocean. Each column is a week; a swell rolls across
+            them and a surfer rides the crest.
+          </p>
+          <TideChart />
+        </Reveal>
+
         <Reveal as="section" id="contact" className="wrap section contact">
           <h2>{closing.title}</h2>
           <p>{closing.text}</p>
@@ -212,7 +226,7 @@ export default function HomePage() {
         </Reveal>
       </main>
 
-      <footer className="wrap footer">© 2026 Wei Cheng Chao</footer>
+      <Footer />
 
       {open && storyById[open] && (
         <StoryReader id={open} order={order} read={read} markRead={markRead}

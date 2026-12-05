@@ -13,9 +13,10 @@ export const links = {
 
 export const hero = {
   eyebrow: 'Full Stack Engineer · M.S. Computational Science at BYU, April 2027',
-  title: "Hi, I'm Wei.",
+  title: "Aloha, I'm Wei.",
   lead: "I like finding the real cause of a problem, then fixing it carefully so the people who depend on the system aren't hurt.",
   meta: 'Based in Provo, UT · Open to relocation · Looking for full-time new grad roles starting mid-2027',
+  islands: 'I studied computer science at BYU–Hawaii in Laie, on O‘ahu, and I still carry the islands with me.',
 }
 
 // The 30-second version: what a recruiter or engineer should leave knowing.
@@ -137,7 +138,7 @@ export const publication = {
 
 export const education = [
   { degree: 'M.S. Computational Science', school: 'Brigham Young University', detail: 'Sep 2025 – Apr 2027 (expected) · $8,000 scholarship' },
-  { degree: 'B.S. Computer Science', school: 'BYU–Hawaii', detail: 'Graduated Apr 2024 · Cum Laude · GPA 3.68' },
+  { degree: 'B.S. Computer Science', school: 'BYU–Hawaii (Laie, O‘ahu)', detail: 'Graduated Apr 2024 · Cum Laude · GPA 3.68' },
 ]
 
 export const tools = [
