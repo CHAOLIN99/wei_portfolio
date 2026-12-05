@@ -1,40 +1,43 @@
 :root {
-  /* Wei's palette: #086288 deep blue, #4D8DBA steel blue, #97D7FF sky, #FFEFC4 cream */
+  /* Every color comes from Wei's palette: one of these four, or a lighter, darker or
+     see-through version of one. #086288 deep, #4D8DBA steel, #97D7FF sky, #FFEFC4 cream */
   --deep: #086288;
   --steel: #4D8DBA;
   --sky: #97D7FF;
   --cream: #FFEFC4;
 
-  --bg: #fffcf3;
-  --surface: #ffffff;
-  --text: #13232d;
-  --muted: #4f6270;
-  --line: #e7e1d1;
+  --bg: color-mix(in srgb, var(--cream) 22%, white);
+  --surface: color-mix(in srgb, var(--cream) 6%, white);
+  --text: color-mix(in srgb, var(--deep) 40%, black);
+  --muted: color-mix(in srgb, var(--deep) 80%, black);
+  --line: color-mix(in srgb, var(--steel) 28%, white);
   --accent: var(--deep);
   --accent-2: var(--steel);
-  --accent-soft: #e6f5ff;
-  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--sky) 28%, white);
+  --on-accent: var(--cream);
   --good: var(--deep);
   --good-soft: var(--cream);
-  --shadow: 0 1px 2px rgba(8, 98, 136, .05), 0 8px 24px rgba(8, 98, 136, .08);
+  --shadow: 0 1px 2px rgb(8 98 136 / .06), 0 8px 24px rgb(8 98 136 / .1);
+  --scrim: rgb(8 98 136 / .55);
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1a22;
-    --surface: #11242f;
-    --text: #eaf4fa;
-    --muted: #a3b8c6;
-    --line: #1f3a4a;
+    --bg: color-mix(in srgb, var(--deep) 22%, black);
+    --surface: color-mix(in srgb, var(--deep) 32%, black);
+    --text: color-mix(in srgb, var(--sky) 20%, white);
+    --muted: var(--sky);
+    --line: color-mix(in srgb, var(--deep) 55%, black);
     --accent: var(--sky);
     --accent-2: var(--steel);
-    --accent-soft: #123447;
-    --on-accent: #0c1a22;
+    --accent-soft: color-mix(in srgb, var(--deep) 45%, black);
+    --on-accent: color-mix(in srgb, var(--deep) 22%, black);
     --good: var(--cream);
-    --good-soft: #2a2a1f;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --good-soft: color-mix(in srgb, var(--deep) 38%, black);
+    --shadow: 0 1px 2px rgb(8 98 136 / .25), 0 8px 24px rgb(8 98 136 / .2);
+    --scrim: rgb(8 98 136 / .45);
   }
 }
 
@@ -259,12 +262,12 @@ h3 { font-size: 1.2rem; }
   background: linear-gradient(270deg, rgba(8, 98, 136, .94) 0%, rgba(8, 98, 136, .7) 38%, rgba(8, 98, 136, 0) 62%);
 }
 .wave-banner-tall { min-height: 300px; margin-bottom: 28px; }
-.wave-banner-text { position: relative; padding: 36px 40px; max-width: 480px; color: #ffffff; }
+.wave-banner-text { position: relative; padding: 36px 40px; max-width: 480px; color: var(--cream); }
 .wave-kicker { margin: 0 0 8px; font: 600 .78rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
-.wave-title { margin: 0 0 10px; font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 var(--serif); color: #ffffff; }
-.wave-sub { margin: 0 0 20px; color: #e6f5ff; font-size: 1.02rem; }
-.wave-btn { background: var(--cream); border-color: var(--cream); color: #086288; }
-.wave-btn:hover { border-color: #ffffff; }
+.wave-title { margin: 0 0 10px; font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 var(--serif); color: var(--cream); }
+.wave-sub { margin: 0 0 20px; color: var(--sky); font-size: 1.02rem; }
+.wave-btn { background: var(--cream); border-color: var(--cream); color: var(--deep); }
+.wave-btn:hover { border-color: var(--sky); }
 
 /* story text, shared by reader and long page */
 .story-title { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-top: 12px; }
@@ -284,11 +287,11 @@ h3 { font-size: 1.2rem; }
 /* reader dialog */
 .reader-backdrop {
   position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px;
-  background: rgba(12, 15, 20, .55); backdrop-filter: blur(3px); animation: fade .2s ease;
+  background: var(--scrim); backdrop-filter: blur(3px); animation: fade .2s ease;
 }
 .reader {
   width: min(760px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; outline: none;
-  background: var(--bg); border-radius: 20px; box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+  background: var(--bg); border-radius: 20px; box-shadow: 0 24px 80px rgb(8 98 136 / .35);
   animation: rise .28s ease;
 }
 .reader-bar {
