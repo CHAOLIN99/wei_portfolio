@@ -138,7 +138,7 @@ export const publication = {
 
 export const education = [
   { degree: 'M.S. Computational Science', school: 'Brigham Young University', detail: 'Sep 2025 – Apr 2027 (expected) · $8,000 scholarship' },
-  { degree: 'B.S. Computer Science', school: 'BYU–Hawaii (Laie, O‘ahu)', detail: 'Graduated Apr 2024 · Cum Laude · GPA 3.68' },
+  { degree: 'B.S. Computer Science', school: 'BYU–Hawaii (Laie, O‘ahu)', detail: 'Graduated Apr 2025 · Cum Laude · GPA 3.68' },
 ]
 
 export const tools = [
