@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import portrait from './wei.jpg'
+import wave from './wave.jpg'
 import {
   hero, quickFacts, metrics, jobs, projects, publication, education, tools, closing, links, stories,
 } from './data.js'
@@ -16,6 +17,12 @@ export default function HomePage() {
   const [habit, setHabit] = useState(null)
   const [job, setJob] = useState(0)
   const active = useActiveSection(SECTIONS)
+
+  // The page is drawn after load, so jump to #work, #stories and friends once they exist.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id && !id.startsWith('story-')) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
   const shown = useMemo(() => (habit ? stories.filter((s) => s.habits.includes(habit)) : stories), [habit])
   // The reader steps through the stories the visitor is looking at.
@@ -105,11 +112,26 @@ export default function HomePage() {
           </div>
         </Reveal>
 
-        <Reveal as="section" id="stories" className="wrap section">
-          <h2>Stories from production</h2>
+        <Reveal as="section" id="stories" className="wrap section" aria-label="Stories from production">
+          <div className="wave-banner" style={{ backgroundImage: `url(${wave})` }}>
+            <div className="wave-banner-text">
+              <p className="wave-kicker">Stories from production</p>
+              <p className="wave-title">How I work through hard problems</p>
+              <p className="wave-sub">
+                My resume only has room for results. These are the stories behind them, including the times I got it wrong.
+              </p>
+              <button type="button" className="btn wave-btn" onClick={() => setOpen(firstUnread)}>
+                {read.size ? 'Keep reading' : 'Start with a story'} →
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="wrap section-tight" aria-labelledby="habits-h">
+          <h2 id="habits-h">The habits that keep showing up</h2>
           <p className="section-lead">
-            My resume only has room for results. These are the stories behind them: what I checked, why I chose
-            each step, and the times I got it wrong. Pick a habit to see the stories where it mattered.
+            Each story shows what I checked, why I chose each step, and the times I got it wrong. Pick a habit to
+            see the stories where it mattered.
           </p>
           <HabitPicker value={habit} onChange={setHabit} counts={habitCounts} />
           <ReadMeter read={read} />

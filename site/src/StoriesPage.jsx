@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import wave from './wave.jpg'
 import { stories, storiesIntro, howIWork, storiesClosing, links } from './data.js'
 import {
   ScrollProgress, Nav, HabitPicker, habitCounts, ReadMeter, StoryBody, useReadStories, readingMinutes,
@@ -43,7 +44,12 @@ export default function StoriesPage() {
       <main id="main">
         <section id="top" className="wrap section stories-head">
           <p><a href="index.html">← Portfolio</a></p>
-          <h1>How I work through hard problems</h1>
+          <div className="wave-banner wave-banner-tall" style={{ backgroundImage: `url(${wave})` }}>
+            <div className="wave-banner-text">
+              <p className="wave-kicker">Stories from production</p>
+              <h1 className="wave-title">How I work through hard problems</h1>
+            </div>
+          </div>
           {storiesIntro.map((p) => <p className="lead" key={p}>{p}</p>)}
         </section>
 
