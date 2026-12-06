@@ -106,6 +106,12 @@ export const projects = [
     story: 'slack',
   },
   {
+    title: 'Lantern Floating Hawaiʻi',
+    text: 'A sunset ocean with 200 floating paper lanterns, modeled on the Memorial Day ceremony at Ala Moana Beach. Gerstner waves, particle fire and smoke, GPU ripples and HDR bloom, all built without image textures.',
+    tags: ['C++17', 'OpenGL', 'GLSL', 'Graphics'],
+    href: 'https://github.com/CHAOLIN99/lantern-floating-hawaii',
+  },
+  {
     title: 'Stock Prediction Dashboard',
     text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
     tags: ['Python', 'Time series', 'Deep learning'],
