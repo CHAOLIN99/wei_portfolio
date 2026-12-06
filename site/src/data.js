@@ -115,7 +115,7 @@ export const projects = [
     title: 'Stock Prediction Dashboard',
     text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
     tags: ['Python', 'Time series', 'Deep learning'],
-    href: 'https://github.com/CHAOLIN99/stock-test-2',
+    href: 'https://github.com/CHAOLIN99/market-forecasting-lab',
   },
   {
     title: 'Cross-Cultural Communication Evaluation',
