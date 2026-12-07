@@ -41,10 +41,10 @@ export const quickFacts = [
 
 // Headline results. Each one opens the story behind it.
 export const metrics = [
-  { from: 35259, to: 0, label: 'failed actions traced to one bug', story: 'failures' },
-  { from: 47, to: 8.2, decimals: 1, unit: ' GB', label: 'live production table, 83% smaller', story: 'table' },
-  { from: 1664, to: 0, label: 'sign-in 503 errors', story: 'three-bugs' },
-  { from: 0, to: 54, label: 'releases found skipping the test gate', story: 'tests', countUp: true },
+  { from: 85, to: 0, unit: '%', label: 'of failed actions came from one bug, now zero', story: 'failures' },
+  { from: 100, to: 17, unit: '%', label: 'size of our largest table after the fix, 83% smaller', story: 'table' },
+  { from: 0, to: 100, unit: '%', label: 'of sign-in “service unavailable” errors fixed', story: 'three-bugs', countUp: true },
+  { from: 0, to: 100, unit: '%', label: 'of deploys now really run the test gate', story: 'tests', countUp: true },
 ]
 
 export const jobs = [
@@ -55,13 +55,13 @@ export const jobs = [
     where: 'Lehi, UT',
     bullets: [
       { text: 'Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 239 merged PRs across 8 codebases in 7 months.' },
-      { text: 'Led my first cross-team project: a Slack digest feature for automated alerts. I worked with several teams to learn what each one needed, took review feedback that changed my design, and shipped the pieces so they fit together.', story: 'slack' },
-      { text: 'Built analysis tools for AI agents that act with the signed-in user’s own permissions, and required human approval for any action with real side effects.' },
-      { text: 'Traced 35,259 failed actions to one root cause by first shipping a PR that only recorded each SQL error code and constraint, then fixed the unique key behind them. The failure went to 0 and stayed there across 120,000+ actions.', story: 'failures' },
-      { text: 'Cut a production PostgreSQL table 83% (47 GB → 8.2 GB) by mapping every read and write (93% of rows were never read), hash-partitioning into 16 partitions, and doing a live cutover behind a schema-drift guard.', story: 'table' },
-      { text: 'Rolled out multi-tenant org-scope enforcement one route family at a time, fixed a staging break on 5 service-to-service routes the same day, and removed the kill switch only after prod errors stayed flat.', story: 'security' },
-      { text: 'Drove two cross-team production errors to zero: ~1,664 sign-in 503s, found by grouping gateway logs by response size, and ~220 rejected actions a day, fixed at the source in another team’s service.', story: 'three-bugs' },
-      { text: 'Found a deploy gate that had silently skipped 54 times (2–5 s runs vs ~85 s), and added a post-deploy prod check that caught 3 broken routes from a skipped migration.', story: 'tests' },
+      { text: 'Led my first cross-team project, a Slack summary for automated alerts. I asked each team what they needed before designing it, changed my design after review, and shipped it in small pieces each team could check.', story: 'slack' },
+      { text: 'Built tools that let AI agents look into automated checks using the signed-in user’s own permissions, and made live actions wait for a person to approve them.' },
+      { text: 'Found that about 85% of daily action failures came from one bug. My first PR only recorded each SQL error code and constraint, and with that I found a unique key missing a column. The failure went to 0 and stayed there.', story: 'failures' },
+      { text: 'Cut our largest production PostgreSQL table by 83%. I mapped every read and write, found about 93% of rows were never read, hash-partitioned the rest, and did a live cutover behind a schema check.', story: 'table' },
+      { text: 'Closed every data-isolation gap from a security review, one group of routes at a time. I fixed a staging break the same day and only removed the switch after production errors stayed flat.', story: 'security' },
+      { text: 'Drove two cross-team production errors to zero: sign-in “service unavailable” errors, found by grouping gateway logs by response size, and rejected actions, fixed at the source in another team’s service.', story: 'three-bugs' },
+      { text: 'Found a deploy test gate that had been quietly skipping while showing green, got it running on every deploy, and added a production check that caught broken pages from a skipped migration.', story: 'tests' },
     ],
     tools: ['TypeScript', 'PostgreSQL', 'React', 'Next.js', 'AWS', 'MCP', 'Datadog', 'CI/CD'],
   },
@@ -101,7 +101,7 @@ export const jobs = [
 export const projects = [
   {
     title: 'Slack Digest Feature',
-    text: 'A Slack summary feature for automated alerts. My first project working with several teams, where I learned what each one needed and shipped the pieces so they fit together.',
+    text: 'A Slack summary for automated alerts, and my first project working with several teams. Each team needed something different, so I asked first, then built it in pieces they could each check.',
     tags: ['TypeScript', 'React', 'Python', 'Slack API'],
     story: 'slack',
   },
@@ -159,8 +159,8 @@ export const closing = {
 }
 
 export const storiesIntro = [
-  'Hi, I’m Wei. In 2026 I was a full stack engineer intern at an ecommerce company, on a platform that watches prices, stock and ads for many brands and runs automated actions when something goes wrong.',
-  'I worked across the whole stack: the TypeScript and PostgreSQL API, the React and Next.js workflow builder, background workers on AWS, and the tools our LLM agents call over MCP. My resume only has room for the results. These are the stories behind them, including the times I got it wrong.',
+  'Hi, I’m Wei. In 2026 I was a full stack engineer intern, working on a platform that watches data for many customers and runs automated actions when something goes wrong.',
+  'I worked across the whole stack: the TypeScript and PostgreSQL API, the React and Next.js workflow builder, background workers, and the tools our LLM agents call over MCP. My resume only has room for the results. These are the stories behind them, including the times I got it wrong.',
 ]
 
 export const howIWork =

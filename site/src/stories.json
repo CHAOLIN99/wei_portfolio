@@ -11,17 +11,17 @@
     "Databases"
    ],
    "title": "Thousands of failures with no explanation",
-   "metric": "35,259 → 0",
-   "metricLabel": "failed actions traced to one bug, zero since the fix",
+   "metric": "85% → 0",
+   "metricLabel": "of the failures came from one bug, and it’s been zero since the fix",
    "paragraphs": [
-    "Every day thousands of automated actions on our platform were failing. Each failure was saved with an empty status and the same message from the database driver, “Failed query.” That message doesn’t tell you which query or which constraint, so when people talked about these failures they were mostly guessing.",
-    "I didn’t want to guess, so my first pull request didn’t try to fix anything. It only walked the error’s cause chain and saved the real PostgreSQL error code and the constraint name in their own columns. I wanted the failures to tell us what they were before we changed anything.",
-    "Before I merged it, I read my own PR again line by line against the ticket, and I found a mistake I made. I was logging the raw error one line before cleaning it, so customer ids and action settings would have gone into our logs. I fixed it in both places the error was logged and added tests. Then I reverted the fix on purpose to make sure the tests really failed without it, because I wanted to know they were actually checking something.",
-    "Once the real errors were being saved, it only took a few days to see the answer. About 85% of the failures were error code 23505, a unique key violation, and the key didn’t include the organization. So when two brands had the same asset, the first organization’s action went through and every other organization’s action for that asset failed.",
-    "I added the organization to the key and fixed how the job was queued. After that went live, this failure went to zero, and it has stayed at zero across more than 120,000 actions since."
+    "Every day a lot of automated actions on our platform were failing. Each one was saved with the same message from the database driver, “Failed query.” That doesn’t tell you which query or which constraint, so when people talked about these failures they were mostly guessing.",
+    "I didn’t want to guess, so my first pull request didn’t try to fix anything. It only saved the real PostgreSQL error code and the constraint name for each failure. I wanted the failures to tell us what they were before we changed anything.",
+    "Before I merged it, I read my own PR again line by line, and I found a mistake I made. I was logging the raw error one line before cleaning it, so private data could have ended up in our logs. I fixed it and added tests. Then I took the fix out on purpose to make sure the tests really failed without it, because I wanted to know they were actually checking something.",
+    "Once the real errors were being saved, it only took a few days to see the answer. About 85% of the failures were the same unique key violation, and the key was missing one column it needed. So when two customers had the same item, only the first one’s action went through.",
+    "I added the missing column to the key and fixed how the job was queued. After that went live, this failure went to zero, and it has stayed at zero."
    ],
    "lesson": "Now when an error doesn’t say what’s wrong, I first make it record the real cause, and then the fix is usually small.",
-   "hook": "Every failure said only \"Failed query.\" My first PR fixed nothing. It made the errors record their real cause, and the fix after that was small."
+   "hook": "Every failure said only “Failed query.” My first PR fixed nothing. It made the errors record their real cause, and the fix after that was small."
   },
   {
    "id": "table",
@@ -33,19 +33,19 @@
     "Databases",
     "Performance"
    ],
-   "title": "A 47 GB table that was mostly never read",
-   "metric": "47 → 8.2 GB",
-   "metricLabel": "live table 83% smaller; a normal query reads one small partition",
+   "title": "A big table that was mostly never read",
+   "metric": "83% smaller",
+   "metricLabel": "live table; a normal query now reads one small partition",
    "paragraphs": [
-    "One of our biggest production tables saved the result of every automated check, for every product, on every run. It had almost 40 million rows, it was 47 GB, and it was still growing every day.",
-    "The ticket asked if we should move this table into another team’s data store. Before answering, I went through the code and mapped every place that read or wrote it. The move didn’t really fit. The writes happen in the same database transaction as another table, and some reads add up hundreds of thousands of JSON rows, which that store wasn’t built for. While I was mapping it, I also noticed that 93% of the rows were results where nothing triggered, and nothing in the code ever read them.",
-    "So I changed the plan. I stopped writing the rows nobody read, and I hash-partitioned the table into 16 partitions by check id, so a normal query only looks at one partition, which is 1.5 GB at most.",
-    "The live cutover was the hardest part, and my first try failed. Copying 39 million rows took longer than the 300 second limit on the Lambda that runs our database migrations. When I looked at what we really needed to keep, only the triggered rows were ever read, which was about 3% of the table. So I copied only those, and the migration finished easily.",
-    "On the second try, a check I built into the migration caught a problem. It compared the new table’s columns with production and found five columns created as varchar(255), where production had unbounded varchar. It stopped the swap and rolled everything back cleanly. If it hadn’t, longer values would have started failing to save. I fixed the types, finished the cutover with the workers paused, and kept the old table as a rollback copy.",
-    "While I was working in that area I also found why some jobs got stuck after workers scaled down. EXPLAIN showed that an OR in the claim query forced a full sequential scan and sort, with a plan cost around 217,000, compared to about 19 when it used the right partial index. I split it into two simple queries so each one can use its index."
+    "One of our biggest production tables saved the result of every automated check, on every run. It was huge and it was still growing every day.",
+    "The ticket asked if we should move this table into another team’s data store. Before answering, I went through the code and mapped every place that read or wrote it. The move didn’t really fit. While I was mapping it, I also noticed that about 93% of the rows were results where nothing happened, and nothing in the code ever read them.",
+    "So I changed the plan. I stopped writing the rows nobody read, and I hash-partitioned the table, so a normal query only looks at one small partition.",
+    "The live cutover was the hardest part, and my first try failed. Copying everything took longer than the time limit on the job that runs our migrations. When I looked at what we really needed to keep, only a small slice of the rows were ever read. So I copied only those, and the migration finished easily.",
+    "On the second try, a check I built into the migration caught a problem. It compared the new table’s columns with production and found a few column types that didn’t match. It stopped the swap and rolled everything back cleanly. If it hadn’t, some values would have started failing to save. I fixed the types, finished the cutover, and kept the old table as a rollback copy.",
+    "While I was in that area I also found why some jobs got stuck. EXPLAIN showed that an OR in one query forced a full scan instead of using its index. I split it into two simple queries so each one can use its index, and the plan got about ten thousand times cheaper."
    ],
    "lesson": null,
-   "hook": "The first cutover hit a 300-second Lambda limit. The second was stopped by my own schema check, which caught five wrong column types before they reached prod."
+   "hook": "My first cutover hit a time limit. The second was stopped by my own schema check, which caught column types that didn’t match before they reached prod."
   },
   {
    "id": "tests",
@@ -58,17 +58,17 @@
     "Reliability"
    ],
    "title": "A test suite that always passed",
-   "metric": "54",
-   "metricLabel": "releases found that had skipped the test gate; 3 broken routes caught",
+   "metric": "Always green",
+   "metricLabel": "a test gate that wasn’t really running, found and fixed",
    "paragraphs": [
     "We had an API test suite that was supposed to stop bad releases before they reached production. It always showed green. Nobody asked me to look at it, but one thing didn’t make sense to me.",
-    "A real run of that suite takes about 85 seconds, and the passing runs were taking 2 to 5 seconds. A run that short couldn’t really be calling our API, so I opened the workflow and traced it. A condition in a reusable CI workflow was making the suite skip, and a skipped job still shows as a pass. It had happened 54 times, so every release in that time went out without the test gate we all thought we had.",
-    "I fixed the call path, but the suite still stayed off, because there was also a switch that nobody had turned back on. I then removed that switch in a second change, and the suite now runs on every deploy.",
-    "A few weeks before that, I had already added a separate check. After every successful production deploy, our authorization test matrix runs against production itself. One morning in October it went red. Three production routes were returning 500 errors, and these were pages people use every day.",
-    "I traced it to a database migration that got skipped. Our pipeline picked which migrations to run by comparing against the previous commit. A few runs before had been cancelled, so the commit that added the migration was never deployed, and the new code was asking for a column that didn’t exist yet. The missing migration was applied the same day and the routes came back. The next day I changed the pipeline to compare against the last successful run instead, so a cancelled run can’t skip a migration again."
+    "A real run of that suite takes over a minute, and the passing runs were taking a few seconds. A run that short couldn’t really be calling our API, so I opened the workflow and traced it. A condition in a shared CI workflow was making the suite skip, and a skipped job still shows as a pass. So for a long time, releases were going out without the test gate we all thought we had.",
+    "I fixed the call path, but the suite still stayed off, because there was also a switch that nobody had turned back on. I removed that switch in a second change, and now the suite runs on every deploy.",
+    "Before that, I had already added a separate check that runs against production after every deploy. One morning it went red. A few pages people use every day were returning errors.",
+    "I traced it to a database migration that got skipped. Our pipeline picked which migrations to run by comparing against the previous commit, and a cancelled run had left one behind. It was fixed the same day, and the next day I changed the pipeline to compare against the last successful run instead, so a cancelled run can’t skip a migration again."
    ],
    "lesson": "Since then, when a check is always green, I take the time to make sure it’s really running.",
-   "hook": "Real runs take 85 seconds. The passing ones took 2 to 5. A skipped job still shows green, and it had happened 54 times."
+   "hook": "Real runs take over a minute. The passing ones took a few seconds. A skipped job still shows green, and nobody had noticed."
   },
   {
    "id": "three-bugs",
@@ -81,13 +81,13 @@
     "Cross-team"
    ],
    "title": "One error message, three different bugs, three teams",
-   "metric": "1,664 → 0",
-   "metricLabel": "“service unavailable” errors, plus two fixes in other teams’ code",
+   "metric": "3 bugs",
+   "metricLabel": "behind one error message, in three teams’ code",
    "paragraphs": [
-    "Our hourly end-to-end tests kept failing on the automation pages, and people using the product were getting “service unavailable” errors. At first it looked like one flaky problem. I wasn’t sure about that, so before fixing anything I split the failures by cause. It turned out to be three different bugs, in code owned by three different teams.",
-    "The first one was the biggest. The gateway access log didn’t record the path for these errors, so I couldn’t group them by route. It did record the response size, though. When I grouped the 503s by size, all 1,664 of them were the same 113-byte body, which came from an organization lookup at sign-in that was failing. Once I knew that, I changed our API to wait up to 5 seconds for the lookup, inside the gateway’s own time limit, and return a clear error if it still failed. Those errors went to zero and have stayed there.",
-    "The second one was a storefront page that hung on about 4% of its requests on the day I measured it. My first guess was that only our test account was hitting it, but the production logs showed normal browsers hitting it too. So I treated it as a real customer bug and added timeouts to the server-side data fetches that didn’t have any.",
-    "The third one was a request list in another team’s service that timed out after 30 seconds. The suggested fix was a row limit and a new index. I tested that first, and it didn’t help, because the real cost was a join that made the database scan the index for every request type. So I changed the query to look up the ids first and filter on them directly. On test data, the database pages it read went from about 408,000 to about 4,500."
+    "Our end-to-end tests kept failing, and people using the product were getting “service unavailable” errors. At first it looked like one flaky problem. I wasn’t sure about that, so before fixing anything I split the failures by cause. It turned out to be three different bugs, in code owned by three different teams.",
+    "The first one was the biggest. The gateway log didn’t record which route failed, so I couldn’t group the errors that way. It did record the response size, though. When I grouped the errors by size, they were all the same small body, which came from one lookup at sign-in. Once I knew that, I changed our API to wait a little longer for it, still inside the gateway’s own time limit, and return a clear error if it still failed. Those errors went to zero.",
+    "The second one was a page that sometimes hung. My first guess was that only our test account was hitting it, but the logs showed real users hitting it too. So I treated it as a real bug and added timeouts to the data fetches that didn’t have any.",
+    "The third one was a list in another team’s service that timed out. The suggested fix was a new index. I tested that first, and it didn’t help, because the real cost was a join. So I changed the query to look up the ids first and filter on them directly. On test data it read about 99% fewer pages."
    ],
    "lesson": null,
    "hook": null
@@ -103,13 +103,13 @@
     "Root cause"
    ],
    "title": "Fixing the problem where it actually lives",
-   "metric": "~220/day → 0",
-   "metricLabel": "rejected actions, zero every day since",
+   "metric": "→ 0",
+   "metricLabel": "rejected actions, zero every day since the fix",
    "paragraphs": [
-    "Some of our price and listing actions were getting rejected by a shared task service that another team owns. It changed day to day, from 41 to 813 rejections, and these were changes brands were counting on.",
-    "I pulled the rejected requests from production and compared them with what the service accepts. It turned out we were sending a name in lowercase, and the service only allowed the capitalized version.",
-    "I could have added a workaround on our side, but then the next team to call that service would hit the same problem. So I asked for access to their codebase and fixed the validation there. Rejections went to zero the next day, and they have stayed at zero.",
-    "A few weeks earlier I had a similar moment with my own work. I was about to ship a unique index to stop duplicate actions. Before merging, I counted how many rows in production already broke that rule, and there were 2,267 duplicate keys. A plain unique index would have failed to build and taken the whole deploy down with it. CI was fully green, but only because the test database had no history. So I scoped the index to new rows only."
+    "Some of our actions were getting rejected by a shared service that another team owns. These were changes our customers were counting on.",
+    "I pulled the rejected requests and compared them with what the service accepts. It turned out we were sending a value in lowercase, and the service only allowed the capitalized version.",
+    "I could have added a workaround on our side, but then the next team to call that service would hit the same problem. So I asked for access to their codebase and fixed the check there. Rejections went to zero the next day, and they have stayed at zero.",
+    "A few weeks earlier I had a similar moment with my own work. I was about to ship a unique index to stop duplicate actions. Before merging, I counted how many rows in production already broke that rule, and there were a lot. A plain unique index would have failed to build and taken the deploy down with it. CI was green, but only because the test database had no history. So I made the index cover new rows only."
    ],
    "lesson": null,
    "hook": null
@@ -125,12 +125,12 @@
    ],
    "title": "Locking down customer data without locking out other services",
    "metric": "100%",
-   "metricLabel": "of tenant isolation gaps from a security review closed and enforced",
+   "metricLabel": "of the gaps from a security review closed",
    "paragraphs": [
-    "Our platform serves many brands, and each brand should only see its own data. A security review found some API routes that checked who you were, but not whether you belonged to the organization you were asking about.",
-    "The fast option was one flag that turned on strict checks everywhere. But other internal services also called our API with their own credentials, like our agent platform, cache warmers, and some real cross-organization reads. If we blocked them by accident, that would be an outage too. So I was as worried about blocking a real caller as I was about leaving a gap open, and I closed the gaps one group of routes at a time.",
-    "Doing it in steps helped, because when I turned the checks on in staging, it broke 5 wildcard routes for service-to-service callers. I fixed just those routes the same day instead of rolling everything back, so the problem never reached production.",
-    "I turned it on in production after it ran 48 hours in staging, and then I watched the 401, 403 and 5xx errors. When they stayed flat, I deleted the kill switch and the fail-open code behind it, code first and then infrastructure, so nobody could quietly turn the protection off later. Later I also deleted some unused routes that skipped these checks, instead of patching them."
+    "Our platform serves many customers, and each one should only see its own data. A security review found some places where that wasn’t checked well enough.",
+    "The fast option was one switch that turned on strict checks everywhere. But other internal services also call our API, and if we blocked them by accident, that would be an outage too. So I was as worried about blocking a real caller as I was about leaving a gap open, and I closed the gaps one group of routes at a time.",
+    "Doing it in steps helped, because when I turned the checks on in staging, a few routes broke for other services. I fixed just those the same day instead of rolling everything back, so the problem never reached production.",
+    "After it ran in staging for a while, I turned it on in production and watched the error rates. When they stayed flat, I deleted the switch, so nobody could quietly turn the protection off later. I also deleted some old routes nobody used, instead of patching them."
    ],
    "lesson": null,
    "hook": null
@@ -145,15 +145,15 @@
     "Queues"
    ],
    "title": "When the bug was mine",
-   "metric": "1,738",
+   "metric": "My bug",
    "metricLabel": "duplicate jobs my change caused, cleaned up",
    "paragraphs": [
-    "In August I shipped a change that made some batch actions create one job per organization. For actions that weren’t limited to one organization, each of those jobs still sent the whole batch. On a normal day it was only extra work, so nobody noticed it, including me.",
-    "In October an upstream data pipeline was down for about three days. When it came back, one batch turned on about 229,000 results at once. My change turned that into 55 to 113 copies per run, and each copy took about an hour, so real actions for brands got stuck in line behind them.",
-    "When I traced the backlog, it went back to my change, so it was my job to clean it up. I wrote the query to cancel the extra jobs, a teammate with production write access ran it, and it cancelled 1,738 duplicates. Afterward I checked that every group still had exactly one completed job. I wrote a fix too, but a teammate’s broader change, which scoped batch jobs to one organization, landed first and covered the same case, so I closed mine."
+    "I shipped a change that made some batch actions create one job per customer. For some actions, each of those jobs still sent the whole batch. On a normal day it was only extra work, so nobody noticed it, including me.",
+    "Then an upstream data pipeline was down for a few days. When it came back, a huge batch showed up at once, and my change turned it into many copies per run. Real actions got stuck in line behind them.",
+    "When I traced the backlog, it went back to my change, so it was my job to clean it up. I wrote the query to cancel the extra jobs, a teammate with production access ran it, and afterward I checked that every group still had exactly one completed job. I wrote a fix too, but a teammate’s broader change landed first and covered the same case, so I closed mine."
    ],
-   "lesson": "Looking back, I only tested my change on a normal day. I never asked what would happen if 200,000 results showed up at once. Now when I change how work gets queued, I look at the worst case in production data before I ship it.",
-   "hook": "A change I shipped turned one big batch into up to 113 copies per run. I traced it, cleaned up 1,738 duplicate jobs, and now test for bursts."
+   "lesson": "Looking back, I only tested my change on a normal day. I never asked what would happen if a huge batch showed up at once. Now when I change how work gets queued, I look at the worst case before I ship it.",
+   "hook": "A change I shipped turned one big batch into many copies per run. I traced it, cleaned up the duplicates, and now I test for bursts."
   },
   {
    "id": "design",
@@ -166,14 +166,14 @@
     "System design"
    ],
    "title": "Being wrong in a design disagreement",
-   "metric": "7 / 7",
-   "metricLabel": "review comments fixed after switching to a teammate’s design",
+   "metric": "All fixed",
+   "metricLabel": "review comments, after I switched to a teammate’s design",
    "paragraphs": [
-    "An ads team in Australia wanted Slack alerts when their campaigns had problems, in time for Black Friday. I designed it as a new action type in our platform that posts straight to Slack, and I opened the pull requests.",
-    "A senior engineer on my team disagreed. He said the team had decided our platform shouldn’t call outside services directly anymore, and everything should go through the shared task service so there is one audit trail.",
-    "At first I pushed back and wrote up why I thought posting directly was fine. But when I checked my own points against the code, two of them were wrong. I had written that our platform would only hear “accepted” back from the task service, but it actually gets status updates. I had also said it would need one request per item, but batched requests already existed. So I corrected both in the ticket and told him, instead of just moving on.",
-    "Then I tried a middle option. We would keep the direct post, but write an audit record to the task service first, the same way another action already did it. I built it so we could talk about real code, and I asked our lead to make the call. My teammate still thought Slack should be a provider inside the task service.",
-    "He was right about where the team was going, and the extra work wasn’t much. So I went with his design fully. I added a Slack provider to the task service, which was a codebase I had never worked in, and changed our action to go through it. The review came back with seven comments, and I fixed all seven. It’s still in review."
+    "A team wanted Slack alerts when something went wrong, in time for their busy season. I designed it so our platform posts straight to Slack, and I opened the pull requests.",
+    "A senior engineer on my team disagreed. He said the team had decided our platform shouldn’t call outside services directly anymore, and everything should go through one shared service so there is one audit trail.",
+    "At first I pushed back and wrote up why I thought posting directly was fine. But when I checked my own points against the code, two of them were wrong. So I corrected both and told him, instead of just moving on.",
+    "Then I tried a middle option, and I built it so we could talk about real code instead of guesses. I asked our lead to make the call. My teammate still thought Slack belonged inside the shared service.",
+    "He was right about where the team was going, and the extra work wasn’t much. So I went with his design fully, in a codebase I had never worked in. The review came back with a bunch of comments, and I fixed all of them."
    ],
    "lesson": "I learned to check my own facts as carefully as I check other people’s. And building the option in real code made the conversation much easier.",
    "hook": "I pushed back on a teammate, then found two of my own points were wrong. I said so, and rebuilt the feature his way in a codebase I'd never touched."
@@ -192,13 +192,14 @@
    "metric": "4 teams",
    "metricLabel": "my first project where I worked with several teams at once",
    "paragraphs": [
-    "Teams wanted automated alerts to show up in Slack as one summary instead of a separate message for every item. It was the first project where I worked with several teams at once, and my job was to understand what each one needed and make the pieces fit together.",
-    "I started by asking each team what they needed before I designed anything. My first design took a shortcut that was easy for me but put work in the wrong place. In review, a teammate showed me a cleaner split of responsibilities. They were right, so I changed my design instead of defending it.",
-    "I built the pieces in order, so each one could be checked on its own, and I kept the other teams updated as their parts came together. Two details took the most care: a retried message must never be sent twice, and anything that comes from customer data is cleaned before it goes into a message.",
-    "After it shipped, I kept fixing the problems that real use showed me."
+    "Teams wanted their alerts to show up in Slack as one summary, not a separate message for every item. This was the first project where I worked with several teams at once, and honestly that was the part I learned the most from.",
+    "Each team needed something different. One cared about who gets mentioned, one cared about how the message is sent, and one owned the data the summary is built from. So before I wrote much code, I talked to each of them and wrote down what they needed.",
+    "My first design was easy for me but put the work in the wrong place. In review, a teammate showed me a better way to split it. He was right, so I changed it.",
+    "I built it in small pieces, so each team could check their part on its own. A few things I was careful about: a retried message should never post twice, and anything from customer data gets cleaned before it goes into a message.",
+    "After it shipped, I kept fixing what real use showed me, mostly small things people asked for."
    ],
-   "lesson": "Now when I build something that crosses teams, I ask each team what they need before I design anything, and I’m glad when their review changes my answer.",
-   "hook": "A Slack summary feature for automated alerts. My first project working with several teams, where I learned what each one needed and shipped the pieces so they fit together."
+   "lesson": "Now when something crosses teams, I ask each team what they need before I design anything. And I’m glad when their review changes my answer.",
+   "hook": "My first project working with several teams. Each one needed something different, so I asked first, then built it in pieces they could each check."
   },
   {
    "id": "agents",
@@ -212,12 +213,12 @@
    ],
    "title": "Feedback that changed how I build for AI agents",
    "metric": "20 → 5 lines",
-   "metricLabel": "tool description, then the same lesson applied before anyone asked",
+   "metricLabel": "tool description, then the same lesson used before anyone asked",
    "paragraphs": [
-    "I was adding a tool that our LLM agents call to preview what happens when someone edits an automated check. The API returned two kinds of errors that looked almost the same, so I wrote a long tool description, about 20 lines, explaining how the agent could tell them apart by matching the error text.",
-    "A senior engineer who reviews tools for our agent platform said it was unnecessary context bloat. He said that ideally the API should return an error that makes enough sense that the agent knows what to do.",
+    "I was adding a tool that our LLM agents call to preview what happens when someone edits an automated check. The API returned two kinds of errors that looked almost the same, so I wrote a long tool description, about 20 lines, explaining how the agent could tell them apart.",
+    "A senior engineer who reviews these tools said it was unnecessary context bloat. He said the API should really return an error that makes enough sense that the agent knows what to do.",
     "My first reaction was that I was just being thorough. But after thinking about it, I agreed with him. The tool description goes into the agent’s context on every call, so I was paying for a backend problem again and again instead of fixing it once.",
-    "I cut the description to about 5 lines, like the other tools in that file, and treated clearer API errors as a separate follow-up. Then I checked the agent that uses this tool, before anyone asked, and found the same kind of repeated example block in its system prompt. That one costs even more, because it’s paid on every run. I trimmed it too, and kept only the two error strings that really drive retry behavior."
+    "I cut the description to about 5 lines, like the other tools in that file, and made clearer API errors a separate follow-up. Then I checked the agent that uses this tool, before anyone asked, and found the same kind of repeated example in its system prompt. That one costs even more, because it’s paid on every run. I trimmed it too."
    ],
    "lesson": "Now when I write anything an agent will read, I try to keep it short, and I ask myself if I’m covering up a problem that should be fixed somewhere else.",
    "hook": "A reviewer called my 20-line tool description context bloat. He was right. I cut it to 5, then trimmed the agent's system prompt too."
