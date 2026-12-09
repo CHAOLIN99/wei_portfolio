@@ -2,8 +2,11 @@
 
 Personal portfolio site, served with GitHub Pages at https://chaolin99.github.io/wei_portfolio/.
 
-Built with React and Vite. The source is in `site/`; the build is written to the repo root
-(`index.html`, `stories.html` and `build/`), which GitHub Pages serves as-is.
+![Home page](docs/screenshot.jpg)
+
+Built with React and Vite. The source is in `site/`. The `Site` workflow builds it, tests both pages
+(no console errors, no serious accessibility issues in light and dark mode, no broken links) and
+deploys `site/dist` to GitHub Pages on every push to `main`.
 
 ## Edit
 
@@ -16,10 +19,11 @@ Built with React and Vite. The source is in `site/`; the build is written to the
 cd site
 npm install
 npm run dev     # local preview
-npm run build   # writes index.html, stories.html and build/ to the repo root
+npm run build   # writes site/dist
+npm run test:e2e  # Playwright smoke + axe checks against the build (npx playwright install chromium once)
 ```
 
-Then commit the source and the build output together and push to `main`.
+Commit only the source; CI builds and publishes it.
 
 ## License
 
