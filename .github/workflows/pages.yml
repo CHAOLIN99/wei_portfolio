@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Agent instructions stay lean
+        run: test "$(wc -l < ../AGENTS.md)" -le 60 && test "$(readlink ../CLAUDE.md)" = AGENTS.md
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
