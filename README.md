@@ -20,3 +20,7 @@ npm run build   # writes index.html, stories.html and build/ to the repo root
 ```
 
 Then commit the source and the build output together and push to `main`.
+
+## License
+
+The site's code is [MIT](LICENSE). The written content (`site/src/data.js`, `site/src/stories.json`) and any photos are © Wei Cheng Chao, all rights reserved.
