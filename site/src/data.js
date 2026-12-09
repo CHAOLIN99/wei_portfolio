@@ -112,6 +112,12 @@ export const projects = [
     href: 'https://chaolin99.github.io/lantern-floating-hawaii',
   },
   {
+    title: 'Chernoff Faces',
+    text: 'A browser game about Chernoff faces, a 1973 way to draw each data point as a cartoon face. Spot the odd face, match a face to its data, then turn a spending CSV into a crowd of faces. Files never leave the browser.',
+    tags: ['TypeScript', 'React', 'Data visualization'],
+    href: 'https://chaolin99.github.io/chernoff-faces/',
+  },
+  {
     title: 'Stock Prediction Dashboard',
     text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
     tags: ['Python', 'Time series', 'Deep learning'],
