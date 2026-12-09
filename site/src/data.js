@@ -109,13 +109,13 @@ export const projects = [
     title: 'Lantern Floating Hawaiʻi',
     text: 'A sunset ocean with 200 floating paper lanterns, modeled on the Memorial Day ceremony at Ala Moana Beach. Gerstner waves, particle fire and smoke, GPU ripples and HDR bloom, all built without image textures.',
     tags: ['C++17', 'OpenGL', 'GLSL', 'Graphics'],
-    href: 'https://github.com/CHAOLIN99/lantern-floating-hawaii',
+    href: 'https://chaolin99.github.io/lantern-floating-hawaii',
   },
   {
     title: 'Stock Prediction Dashboard',
     text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
     tags: ['Python', 'Time series', 'Deep learning'],
-    href: 'https://github.com/CHAOLIN99/market-forecasting-lab',
+    href: 'https://chaolin99.github.io/market-forecasting-lab',
   },
   {
     title: 'Cross-Cultural Communication Evaluation',
@@ -127,7 +127,7 @@ export const projects = [
     title: 'Face Studio',
     text: 'Local face counting and recognition with a Flask web UI and command-line tools.',
     tags: ['Python', 'Flask', 'Computer vision'],
-    href: 'https://github.com/CHAOLIN99/face_reco',
+    href: 'https://chaolin99.github.io/face_reco',
   },
 ]
 

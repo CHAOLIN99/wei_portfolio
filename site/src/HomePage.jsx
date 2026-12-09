@@ -159,7 +159,7 @@ export default function HomePage() {
                   <span className="project-title">{p.title}</span>
                   <span className="project-text">{p.text}</span>
                   <span className="chips">{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</span>
-                  <span className="project-go">{p.story ? 'Read the story →' : 'View the code on GitHub →'}</span>
+                  <span className="project-go">{p.story ? 'Read the story →' : p.href.includes('github.io') ? 'See it live →' : 'View the code on GitHub →'}</span>
                 </>
               )
               return p.story ? (
