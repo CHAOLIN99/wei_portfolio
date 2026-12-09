@@ -266,7 +266,7 @@ h3 { font-size: 1.2rem; }
 .site-footer .swell { height: 110px; margin-bottom: -1px; }
 .footer-band { background: var(--deep); text-align: center; padding: 6px 24px 34px; }
 .mahalo { margin: 0; font: 600 1.25rem/1.2 var(--serif); color: var(--cream); }
-.copy { margin: 4px 0 0; font-size: .82rem; color: var(--sky); }
+.copy { margin: 4px 0 0; font-size: .82rem; color: color-mix(in srgb, var(--sky) 60%, white); }
 .tide { display: block; border-radius: var(--radius); overflow-x: auto; }
 .tide img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 
