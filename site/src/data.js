@@ -124,10 +124,10 @@ export const projects = [
     href: 'https://chaolin99.github.io/market-forecasting-lab',
   },
   {
-    title: 'Cross-Cultural Communication Evaluation',
-    text: 'A neural probe on GPT-2 embeddings that detects cross-cultural norm violations, reaching F1 0.85.',
+    title: 'Cross-Cultural Norm-Violation Probe',
+    text: 'A probe on GPT-2 embeddings that predicts a GPT model’s cross-cultural violation judgements: 0.96 accuracy once the speakers’ demographics are in the text, against 0.84 for a template lookup. It does not carry over to unseen scenarios, and the README says why.',
     tags: ['Python', 'PyTorch', 'GPT-2'],
-    href: 'https://github.com/CHAOLIN99/cross_cultural_communication_senario_evaluation',
+    href: 'https://github.com/CHAOLIN99/cross-cultural-norm-violation-probe#results-mlp-probe-on-gpt-2-embeddings',
   },
   {
     title: 'Face Studio',
