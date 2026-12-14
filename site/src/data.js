@@ -27,7 +27,7 @@ export const quickFacts = [
   },
   {
     label: 'What I shipped',
-    text: '239 merged pull requests across 8 codebases at Pattern in 2026.',
+    text: '242 merged pull requests across 8 codebases at Pattern in 2026.',
   },
   {
     label: 'How I work',
@@ -54,7 +54,7 @@ export const jobs = [
     when: 'May – Dec 2026',
     where: 'Lehi, UT',
     bullets: [
-      { text: 'Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 239 merged PRs across 8 codebases in 7 months.' },
+      { text: 'Shipped full-stack features across a TypeScript/PostgreSQL API, a React/Next.js workflow builder, and LLM agent tools over MCP: 242 merged PRs across 8 codebases in 7 months.' },
       { text: 'Led my first cross-team project, a Slack summary for automated alerts. I asked each team what they needed before designing it, changed my design after review, and shipped it in small pieces each team could check.', story: 'slack' },
       { text: 'Built tools that let AI agents look into automated checks using the signed-in user’s own permissions, and made live actions wait for a person to approve them.' },
       { text: 'Found that about 85% of daily action failures came from one bug. My first PR only recorded each SQL error code and constraint, and with that I found a unique key missing a column. The failure went to 0 and stayed there.', story: 'failures' },
