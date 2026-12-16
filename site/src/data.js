@@ -118,6 +118,12 @@ export const projects = [
     href: 'https://chaolin99.github.io/chernoff-faces/',
   },
   {
+    title: 'Why Hike?',
+    text: 'A 2D survival hiking game in the browser. Guide a hiker up eight famous peaks, from Mount Fuji to Everest, on their real routes and at their real heights, while hunger, thirst, cold and thin air wear you down. Plays by keyboard or touch.',
+    tags: ['TypeScript', 'Phaser 3', 'Vite', 'Playwright'],
+    href: 'https://chaolin99.github.io/why-hike-game/',
+  },
+  {
     title: 'Stock Prediction Dashboard',
     text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
     tags: ['Python', 'Time series', 'Deep learning'],
