@@ -54,6 +54,42 @@ export function ScrollProgress() {
   return <div className="scroll-progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />
 }
 
+/** The theme lives on <html data-theme> (set before paint by each page's inline script); this tracks it. */
+function useTheme() {
+  const root = document.documentElement
+  const [theme, setThemeState] = useState(root.dataset.theme || 'light')
+  useEffect(() => {
+    const mo = new MutationObserver(() => setThemeState(root.dataset.theme || 'light'))
+    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => mo.disconnect()
+  }, [root])
+  const setTheme = (t) => {
+    root.dataset.theme = t
+    try { localStorage.setItem('theme', t) } catch { /* storage blocked: the choice lasts until reload */ }
+  }
+  return [theme, setTheme]
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useTheme()
+  const next = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button type="button" className="theme-toggle" onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}>
+      {theme === 'dark' ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+      )}
+    </button>
+  )
+}
+
 export function Nav({ home = '', active }) {
   const items = [
     ['work', 'Work'],
@@ -75,6 +111,7 @@ export function Nav({ home = '', active }) {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   )
@@ -429,13 +466,11 @@ export function Swell({ className = '', children }) {
 /** The contribution ocean drawn by the GitHub profile's workflow, refreshed every 12 hours. */
 export function TideChart() {
   const base = 'https://raw.githubusercontent.com/CHAOLIN99/CHAOLIN99/output/'
+  const [theme] = useTheme()
   return (
     <a className="tide" href="https://github.com/CHAOLIN99" target="_blank" rel="noopener">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcSet={`${base}ocean-dark.svg`} />
-        <img src={`${base}ocean-light.svg`} loading="lazy" width="830" height="260"
-          alt="My GitHub contributions for the last year, drawn as an ocean swell with a surfer riding the crest" />
-      </picture>
+      <img src={`${base}ocean-${theme === 'dark' ? 'dark' : 'light'}.svg`} loading="lazy" width="830" height="260"
+        alt="My GitHub contributions for the last year, drawn as an ocean swell with a surfer riding the crest" />
     </a>
   )
 }
