@@ -22,6 +22,7 @@ npm run build && npm run test:e2e             # what CI runs (npx playwright ins
 
 - A new page must be added to `rollupOptions.input` in `vite.config.js` *and* to `e2e/smoke.spec.js`, or it won't be built or tested.
 - Colours come only from the `--espresso/--mocha/--sand/--cream` variables and their `color-mix` roles at the top of `styles.css`. Text needs ≥ 4.5:1 contrast in light and dark mode; axe fails the build otherwise.
+- Dark mode is `:root[data-theme="dark"]`, not a media query: the inline script in both HTML heads picks the saved choice or the system setting before paint, and the nav toggle changes it. Keep the two scripts identical.
 - Animations must respect `prefers-reduced-motion` (styles.css has the block) and be finite: the smoke test waits for finite animations to end before running axe.
 - `base: './'` keeps asset URLs relative for the Pages subpath; don't use absolute `/` paths.
 
