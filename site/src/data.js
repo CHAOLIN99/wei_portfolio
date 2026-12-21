@@ -100,15 +100,34 @@ export const jobs = [
 
 export const projects = [
   {
+    title: 'Face Studio',
+    featured: true,
+    text: 'Face recognition that runs entirely in your browser, so photos never leave your device. I distilled an IResNet-50 into a 24 MB IResNet-18 that scores 97.9% on LFW (teacher: 98.5%) and calibrated its threshold to 2 false accepts in 2,983 pairs. Trained on Slurm GPUs, shipped as INT8 ONNX in React, with 6 CI workflows.',
+    tags: ['PyTorch', 'Knowledge distillation', 'ONNX', 'React', 'TypeScript'],
+    href: 'https://chaolin99.github.io/face_reco/',
+  },
+  {
+    title: 'Candle Compass',
+    text: 'Stock odds for people new to investing, shown only if a model beats the base rate on unseen data. Mine didn’t (test AUC 0.47), so the site says so and shows the base rate instead. FastAPI and TypeScript, covering 500 US stocks and ETFs.',
+    tags: ['Python', 'FastAPI', 'Calibration', 'TypeScript'],
+    href: 'https://chaolin99.github.io/market-forecasting-lab/',
+  },
+  {
     title: 'Slack Digest Feature',
     text: 'A Slack summary for automated alerts, and my first project working with several teams. Each team needed something different, so I asked first, then built it in pieces they could each check.',
     tags: ['TypeScript', 'React', 'Python', 'Slack API'],
     story: 'slack',
   },
   {
+    title: 'Cross-Cultural Norm-Violation Probe',
+    text: 'A probe on GPT-2 embeddings that predicts a GPT model’s cross-cultural violation judgements. I found the original 0.84 accuracy was a template lookup; with demographics filled in it reaches 0.96, but does not carry over to unseen scenarios, and the README says why.',
+    tags: ['Python', 'PyTorch', 'LLM evaluation'],
+    href: 'https://github.com/CHAOLIN99/cross-cultural-norm-violation-probe#results-mlp-probe-on-gpt-2-embeddings',
+  },
+  {
     title: 'Lantern Floating Hawaiʻi',
-    text: 'A sunset ocean with 200 floating paper lanterns, modeled on the Memorial Day ceremony at Ala Moana Beach. Gerstner waves, particle fire and smoke, GPU ripples and HDR bloom, all built without image textures.',
-    tags: ['C++17', 'OpenGL', 'GLSL', 'Graphics'],
+    text: 'A sunset ocean with 200 floating paper lanterns, modeled on the Memorial Day ceremony at Ala Moana Beach. C++17 compiled to WebAssembly: Gerstner waves, particle fire and smoke, GPU ripples and HDR bloom, all built without image textures.',
+    tags: ['C++17', 'OpenGL', 'GLSL', 'WebAssembly'],
     href: 'https://chaolin99.github.io/lantern-floating-hawaii',
   },
   {
@@ -119,27 +138,9 @@ export const projects = [
   },
   {
     title: 'Why Hike?',
-    text: 'A 2D survival hiking game in the browser. Guide a hiker up eight famous peaks, from Mount Fuji to Everest, on their real routes and at their real heights, while hunger, thirst, cold and thin air wear you down. Plays by keyboard or touch.',
+    text: 'A calm 2D hiking game for winding down before bed. Climb eight famous peaks, from Mount Fuji to Everest, on their real routes and at their real heights; nothing can make you fail. After 15 minutes the game dims, slows and guides you toward sleep.',
     tags: ['TypeScript', 'Phaser 3', 'Vite', 'Playwright'],
     href: 'https://chaolin99.github.io/why-hike-game/',
-  },
-  {
-    title: 'Stock Prediction Dashboard',
-    text: 'Next-day price prediction for five tech stocks, comparing classical, time-series and deep-learning models, with an offline dashboard.',
-    tags: ['Python', 'Time series', 'Deep learning'],
-    href: 'https://chaolin99.github.io/market-forecasting-lab',
-  },
-  {
-    title: 'Cross-Cultural Norm-Violation Probe',
-    text: 'A probe on GPT-2 embeddings that predicts a GPT model’s cross-cultural violation judgements: 0.96 accuracy once the speakers’ demographics are in the text, against 0.84 for a template lookup. It does not carry over to unseen scenarios, and the README says why.',
-    tags: ['Python', 'PyTorch', 'GPT-2'],
-    href: 'https://github.com/CHAOLIN99/cross-cultural-norm-violation-probe#results-mlp-probe-on-gpt-2-embeddings',
-  },
-  {
-    title: 'Face Studio',
-    text: 'Local face counting and recognition with a Flask web UI and command-line tools.',
-    tags: ['Python', 'Flask', 'Computer vision'],
-    href: 'https://chaolin99.github.io/face_reco',
   },
 ]
 
