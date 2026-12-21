@@ -156,6 +156,7 @@ export default function HomePage() {
             {projects.map((p) => {
               const inner = (
                 <>
+                  {p.featured && <span className="project-badge">Featured project</span>}
                   <span className="project-title">{p.title}</span>
                   <span className="project-text">{p.text}</span>
                   <span className="chips">{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</span>
@@ -165,7 +166,7 @@ export default function HomePage() {
               return p.story ? (
                 <button key={p.title} type="button" className="project" onClick={() => setOpen(p.story)}>{inner}</button>
               ) : (
-                <a key={p.title} className="project" href={p.href} target="_blank" rel="noopener">{inner}</a>
+                <a key={p.title} className={p.featured ? 'project project-featured' : 'project'} href={p.href} target="_blank" rel="noopener">{inner}</a>
               )
             })}
           </div>
