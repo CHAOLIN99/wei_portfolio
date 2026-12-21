@@ -12,7 +12,7 @@ export const links = {
 }
 
 export const hero = {
-  eyebrow: 'Full Stack Engineer · LLM agents & ML evaluation · M.S. CS at BYU, April 2027',
+  eyebrow: 'Full Stack Engineer · LLM agents & ML evaluation · BYU M.S. CS ’27',
   title: "Aloha, I'm Wei.",
   lead: "I like finding the real cause of a problem, then fixing it carefully so the people who depend on the system aren't hurt.",
   meta: 'Based in Provo, UT · Open to relocation · Open to new-grad Software, Full Stack, ML and AI Engineer roles starting mid-2027',
