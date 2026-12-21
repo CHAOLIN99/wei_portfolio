@@ -12,10 +12,10 @@ export const links = {
 }
 
 export const hero = {
-  eyebrow: 'Full Stack Engineer · M.S. Computer Science at BYU, April 2027',
+  eyebrow: 'Full Stack Engineer · LLM agents & ML evaluation · M.S. CS at BYU, April 2027',
   title: "Aloha, I'm Wei.",
   lead: "I like finding the real cause of a problem, then fixing it carefully so the people who depend on the system aren't hurt.",
-  meta: 'Based in Provo, UT · Open to relocation · Looking for full-time new grad roles starting mid-2027',
+  meta: 'Based in Provo, UT · Open to relocation · Open to new-grad Software, Full Stack, ML and AI Engineer roles starting mid-2027',
   islands: 'I studied computer science at BYU–Hawaii in Laie, on O‘ahu, and I still carry the islands with me.',
 }
 
@@ -35,7 +35,7 @@ export const quickFacts = [
   },
   {
     label: 'What I want next',
-    text: 'A full-time new grad role starting mid-2027, on a team that cares about production.',
+    text: 'A full-time new-grad Software, Full Stack, ML or AI Engineer role starting mid-2027, on a team that cares about production.',
   },
 ]
 
@@ -161,9 +161,12 @@ export const education = [
 ]
 
 export const tools = [
+  { group: 'Core', items: ['TypeScript', 'PostgreSQL', 'Python', 'PyTorch', 'LLM agents over MCP'] },
   { group: 'Languages', items: ['Python', 'TypeScript/JavaScript', 'SQL', 'Swift', 'Kotlin'] },
-  { group: 'AI & ML', items: ['LLM agents over MCP', 'LLM evaluation', 'Prompt engineering', 'PyTorch', 'Claude Code', 'Cursor'] },
-  { group: 'Cloud & infra', items: ['AWS', 'Docker', 'Terraform', 'PostgreSQL', 'REST/GraphQL APIs', 'CI/CD', 'Datadog', 'Git'] },
+  { group: 'AI & ML', items: ['LLM agents over MCP', 'LLM evaluation', 'Model evaluation & calibration', 'Computer vision', 'Knowledge distillation', 'ONNX', 'PyTorch', 'Prompt engineering'] },
+  { group: 'Web & APIs', items: ['React', 'Next.js', 'FastAPI', 'Flask', 'REST/GraphQL APIs'] },
+  { group: 'Cloud & infra', items: ['AWS', 'Docker', 'Terraform', 'PostgreSQL', 'CI/CD', 'Datadog', 'Slurm (multi-GPU training)', 'Git'] },
+  { group: 'AI dev tools', items: ['Claude Code', 'Cursor'] },
 ]
 
 export const closing = {
